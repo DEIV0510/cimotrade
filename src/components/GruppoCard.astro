@@ -1,0 +1,19 @@
+---
+// «Parte de Morano Gruppo»: logotipo apilado (como pide el cliente) y enlace al grupo.
+import Icon from './Icon.astro';
+import brand from '../data/brand.json';
+import { SITE, UI, type Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const g = brand['gruppo-v'];
+---
+
+<a class="gruppo-card" href={SITE.gruppoUrl} rel="noopener" target="_blank">
+  <img src="/brand/gruppo-v.png" width={g.width} height={g.height} alt="" loading="lazy" decoding="async" />
+  <span>
+    <span class="gruppo-card__k">{UI.parteDe[lang]}</span>
+    <span class="gruppo-card__n">Morano Gruppo <Icon name="arrow-up-right" size={14} /></span>
+  </span>
+</a>

@@ -1,0 +1,59 @@
+---
+// Mapa de rutas: Colombia → los cuatro mercados que nombra la web. Los puntos son un SVG
+// propio (Natural Earth, dominio público) en proyección equirectangular de 1200×757:
+// longitud −125…62 y latitud 70…−48.
+import { MERCADOS } from '../data/contenido.ts';
+import type { Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const VB = { x: 70, y: 50, w: 900, h: 580 };
+const proj = (lon: number, lat: number) => ({ x: ((lon + 125) / 187) * 1200, y: ((70 - lat) / 118) * 757 });
+const CO = proj(-74.2, 11.24);
+// Centro aproximado de cada mercado; la curva se abre hacia el Atlántico o el Pacífico.
+const DESTINOS: Record<string, { lon: number; lat: number; c: [number, number, number, number] }> = {
+  usa: { lon: -91, lat: 38, c: [-70, -60, -30, 60] },
+  caribe: { lon: -69.5, lat: 18.8, c: [30, 0, 22, 14] },
+  america: { lon: -58, lat: -14, c: [70, 30, 60, -70] },
+  europa: { lon: 6, lat: 48, c: [230, 0, -80, 130] },
+};
+const rutas = MERCADOS.map((m) => {
+  const d = DESTINOS[m.id];
+  const p = proj(d.lon, d.lat);
+  const f = (n: number) => n.toFixed(1);
+  return { ...m, p, d: `M${f(CO.x)} ${f(CO.y)} C ${f(CO.x + d.c[0])} ${f(CO.y + d.c[1])}, ${f(p.x + d.c[2])} ${f(p.y + d.c[3])}, ${f(p.x)} ${f(p.y)}` };
+});
+// La posición de los rótulos va en el CSS (.map__label--…): la política de seguridad
+// de la web no admite estilos en línea.
+---
+
+<figure class="map" data-map>
+  {/* Los puntos van en su propia capa: si estuvieran dentro del SVG de las rutas, el
+      navegador los volvería a dibujar en cada cuadro de la animación */}
+  <img class="map__dots" src="/brand/mapa-puntos.svg" width="1200" height="757" alt="" loading="lazy" decoding="async" />
+  <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} aria-hidden="true" focusable="false">
+    {rutas.map((r) => <path class="map__base" d={r.d} />)}
+    {rutas.map((r) => <path class={`map__arc map__arc--${r.id}`} d={r.d} pathLength="100" />)}
+    {
+      rutas.map((r) => (
+        <g class={`map__node map__node--${r.id}`}>
+          <circle class="map__halo" cx={r.p.x.toFixed(1)} cy={r.p.y.toFixed(1)} r="13" />
+          <circle class="map__dot" cx={r.p.x.toFixed(1)} cy={r.p.y.toFixed(1)} r="5" />
+        </g>
+      ))
+    }
+    <circle class="map__halo map__halo--co" cx={CO.x.toFixed(1)} cy={CO.y.toFixed(1)} r="16"></circle>
+    <circle class="map__dot map__dot--co" cx={CO.x.toFixed(1)} cy={CO.y.toFixed(1)} r="7"></circle>
+  </svg>
+  <span class="map__label map__label--co">Colombia</span>
+  {rutas.map((r) => <span class={`map__label map__label--${r.id}`}>{r.nombre[lang]}</span>)}
+  <figcaption class="visually-hidden">
+    {
+      lang === 'en'
+        ? 'Map of trade routes from Colombia to the United States, the Caribbean, the Americas and Europe.'
+        : 'Mapa de rutas comerciales desde Colombia hacia Estados Unidos, el Caribe, América y Europa.'
+    }
+  </figcaption>
+</figure>

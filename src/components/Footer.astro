@@ -1,0 +1,57 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { GRUPO, NAV, SITE, UI, otro, ruta, wa, type Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const o = otro(lang);
+const anio = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a href={ruta(lang)} aria-label={`C.I. Motrade — ${UI.inicio[lang]}`}><Logo class="site-footer__logo" claro /></a>
+        <p class="site-footer__desc">
+          {lang === 'en' ? 'International trading of palm oil raw materials and finished products.' : 'Comercio internacional de materias primas y productos terminados de palma.'}
+        </p>
+      </div>
+      <nav aria-label={lang === 'en' ? 'Footer' : 'Pie de página'}>
+        <h2 class="site-footer__h">{lang === 'en' ? 'Company' : 'Empresa'}</h2>
+        <ul role="list">
+          {NAV.map((l) => <li><a href={ruta(lang, l.p)}>{l.label[lang]}</a></li>)}
+          <li><a href={`${ruta(lang)}#contact`}>{UI.contacto[lang]}</a></li>
+          <li><a href={ruta(o)} hreflang={o} lang={o}>{UI.cambiar[lang]}</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="site-footer__h">{UI.contacto[lang]}</h2>
+        <ul role="list">
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><a href={wa(UI.waMensaje[lang])} rel="noopener" target="_blank">WhatsApp {SITE.telefono}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__h">{lang === 'en' ? 'The group' : 'El grupo'}</h2>
+        <ul role="list">
+          {
+            GRUPO.map((g) => (
+              <li>
+                <a href={g.url} rel="noopener" target="_blank">
+                  {g.nombre} <Icon name="arrow-up-right" size={12} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {anio} C.I. Motrade</p>
+      <p><a href="https://mail.hostinger.com" rel="noopener nofollow" target="_blank">Webmail</a></p>
+    </div>
+  </div>
+</footer>

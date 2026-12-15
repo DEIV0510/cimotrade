@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import Mapa from '../components/Mapa.astro';
+import GruppoCard from '../components/GruppoCard.astro';
+import Contacto from '../components/Contacto.astro';
+import { CATEGORIAS, HOME, MERCADOS, VALOR } from '../data/contenido.ts';
+import { SITE, UI, ruta, type Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const productos = ruta(lang, '/products/');
+---
+
+<Base
+  lang={lang}
+  p="/"
+  title={en ? 'C.I. Motrade | Palm oil raw materials and finished products' : 'C.I. Motrade | Materias primas y productos terminados de palma'}
+  description={SITE.descripcion[lang]}
+>
+  <!-- Portada -->
+  <section class="hero" aria-labelledby="hero-title" data-hero>
+    <div class="hero__text">
+      <p class="hero__gruppo">
+        <a href={SITE.gruppoUrl} rel="noopener" target="_blank">
+          {en ? 'A Morano Gruppo company' : 'Una empresa de Morano Gruppo'}
+          <Icon name="arrow-up-right" size={14} />
+        </a>
+      </p>
+      <h1 id="hero-title" class="t-hero">
+        <span>{HOME.titulo[lang][0]}</span>
+        <span class="t2">{HOME.titulo[lang][1]}</span>
+      </h1>
+      <p class="lead hero__sub">{HOME.sub[lang]}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--accent" href={productos}>{en ? 'See products' : 'Ver productos'} <Icon name="arrow" /></a>
+        <a class="btn btn--outline" href="#contact">{UI.cotizar[lang]}</a>
+      </div>
+    </div>
+    <div class="hero__media photo">
+      <Picture
+        name="planta"
+        alt={en ? 'Palm oil processing plant in Colombia' : 'Planta de procesamiento de aceite de palma en Colombia'}
+        sizes="(min-width: 1000px) 52vw, 100vw"
+        priority
+      />
+    </div>
+    <ul class="hero__franja" role="list">
+      {HOME.franja[lang].map((f) => <li>{f}</li>)}
+    </ul>
+  </section>
+
+  <!-- Rutas -->
+  <section class="rutas" aria-labelledby="rutas-title">
+    <div class="wrap rutas__grid">
+      <div class="rutas__text">
+        <h2 id="rutas-title" class="t-xl reveal">
+          <span>{HOME.rutaTitulo[lang][0]}</span>
+          <span class="t2">{HOME.rutaTitulo[lang][1]}</span>
+        </h2>
+        <p class="reveal">{HOME.rutaTexto[lang]}</p>
+        <ul class="rutas__list reveal" role="list">
+          {MERCADOS.map((m) => <li>{m.nombre[lang]}</li>)}
+        </ul>
+      </div>
+      <Mapa lang={lang} />
+    </div>
+  </section>
+
+  <!-- Quiénes somos -->
+  <section class="section quienes" aria-labelledby="quienes-title">
+    <div class="wrap quienes__grid">
+      <div class="quienes__photo photo reveal">
+        <Picture
+          name="planta-aerea"
+          alt={en ? 'Aerial view of the industrial plant, surrounded by palm trees' : 'Vista aérea de la planta industrial, rodeada de palmas'}
+          sizes="(min-width: 1000px) 42vw, 92vw"
+        />
+      </div>
+      <div class="quienes__text">
+        <h2 id="quienes-title" class="statement reveal">{HOME.quienesTitulo[lang]}</h2>
+        <div class="muted reveal">
+          {HOME.quienes[lang].map((t) => <p>{t}</p>)}
+        </div>
+        <div class="quienes__foot reveal">
+          <GruppoCard lang={lang} />
+          <a class="link" href={ruta(lang, '/about-us/')}>{en ? 'About us' : 'Conózcanos'} <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Productos -->
+  <section class="section lista" aria-labelledby="lista-title">
+    <div class="wrap lista__grid">
+      <div class="lista__side">
+        <h2 id="lista-title" class="t-xl reveal">
+          <span>{HOME.productosTitulo[lang][0]}</span>
+          <span class="t2">{HOME.productosTitulo[lang][1]}</span>
+        </h2>
+        <p class="muted reveal">{HOME.productosTexto[lang]}</p>
+        <div class="lista__photo photo reveal">
+          <Picture name="fruto-aceite" alt={en ? 'Palm fruit and palm oil' : 'Fruto y aceite de palma'} sizes="(min-width: 1000px) 34vw, 92vw" />
+        </div>
+      </div>
+      <div class="lista__tables">
+        {
+          CATEGORIAS.map((c) => (
+            <div class="tabla">
+              <h3 class="tabla__h">{c.nombre[lang]}</h3>
+              <ul role="list">
+                {c.lista.map((x) => (
+                  <li>
+                    <a class="fila" href={`${productos}#${x.id}`}>
+                      <span class="fila__n">
+                        {x.nombre[lang]}
+                        {x.sigla && <span class="sigla">{x.sigla}</span>}
+                      </span>
+                      <span class="fila__u">{x.uso[lang]}</span>
+                      <Icon name="arrow" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo trabajamos -->
+  <section class="section como" aria-labelledby="como-title">
+    <div class="wrap">
+      <h2 id="como-title" class="t-xl reveal">
+        <span>{HOME.comoTitulo[lang][0]}</span>
+        <span class="t2">{HOME.comoTitulo[lang][1]}</span>
+      </h2>
+      <ul class="como__list" role="list">
+        {
+          HOME.como.map((c, i) => (
+            <li class="reveal" data-delay={i * 90}>
+              <div class="photo como__photo">
+                <Picture name={c.foto} alt={c.alt[lang]} sizes="(min-width: 800px) 30vw, 92vw" />
+              </div>
+              <h3 class="h3">{c.titulo[lang]}</h3>
+              <p class="muted">{c.texto[lang]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Logística -->
+  <section class="distancia" aria-labelledby="distancia-title">
+    <div class="distancia__media photo">
+      <Picture name="barco" alt={en ? 'Container ship in port at night' : 'Buque portacontenedores en puerto, de noche'} sizes="100vw" />
+    </div>
+    <div class="wrap distancia__body">
+      <h2 id="distancia-title" class="t-xl reveal">
+        <span>{HOME.distancia[lang][0]}</span>
+        <span>{HOME.distancia[lang][1]}</span>
+      </h2>
+      <div class="distancia__text reveal">
+        <h3 class="h3">{VALOR.logistica.titulo[lang]}</h3>
+        <p>{VALOR.logistica.texto[lang]}</p>
+      </div>
+    </div>
+  </section>
+
+  <Contacto lang={lang} grupo={false} />
+</Base>

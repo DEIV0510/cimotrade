@@ -1,0 +1,15 @@
+---
+// Botón fijo de WhatsApp (reemplaza el chat de la web anterior). Se esconde sobre la
+// portada y al llegar al formulario, que ya tiene su propio envío por WhatsApp.
+import Icon from './Icon.astro';
+import { UI, wa, type Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<a class="wa-float" href={wa(UI.waMensaje[lang])} rel="noopener" target="_blank" data-wa-float aria-label={UI.whatsapp[lang]}>
+  <Icon name="whatsapp" size={24} />
+  <span class="wa-float__txt" aria-hidden="true">{UI.waCorto[lang]}</span>
+</a>

@@ -1,0 +1,135 @@
+---
+// Contacto: el formulario prepara el mensaje y abre WhatsApp o el correo del visitante.
+// La web no guarda ni envía datos por su cuenta.
+import Icon from './Icon.astro';
+import GruppoCard from './GruppoCard.astro';
+import { CATEGORIAS } from '../data/contenido.ts';
+import { SITE, UI, wa, type Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+  /** Tarjeta de Morano Gruppo (las páginas que ya la muestran arriba no la repiten). */
+  grupo?: boolean;
+}
+const { lang, grupo = true } = Astro.props;
+const en = lang === 'en';
+const T = {
+  titulo: en ? ['Tell us', 'what you need.'] : ['Cuéntenos', 'qué necesita.'],
+  intro: en
+    ? 'Product, volume and destination. Our sales team will follow up with availability and terms.'
+    : 'Producto, volumen y destino. Nuestro equipo comercial le responde con disponibilidad y condiciones.',
+  nombre: en ? 'Name' : 'Nombre',
+  empresa: en ? 'Company' : 'Empresa',
+  email: en ? 'Email' : 'Correo electrónico',
+  tel: en ? 'Phone or WhatsApp' : 'Teléfono o WhatsApp',
+  pais: en ? 'Destination country' : 'País de destino',
+  prod: en ? 'Product' : 'Producto',
+  varios: en ? 'Several / not sure yet' : 'Varios / aún no lo sé',
+  msg: en ? 'Volume and details' : 'Volumen y detalles',
+  opc: en ? '(optional)' : '(opcional)',
+  porWa: en ? 'Send by WhatsApp' : 'Enviar por WhatsApp',
+  porMail: en ? 'Send by email' : 'Enviar por correo',
+  nota: en ? 'Your message opens ready to send. This website does not store your data.' : 'Se abre su mensaje listo para enviar. Esta web no guarda sus datos.',
+  error: en ? 'Please check the highlighted fields.' : 'Revise los campos marcados.',
+  listo: en ? 'Your message is ready' : 'Su mensaje está listo',
+  siNo: en ? 'If nothing opened, write to us at' : 'Si no se abrió nada, escríbanos a',
+  o: en ? 'or' : 'o al',
+  otra: en ? 'Write another message' : 'Escribir otro mensaje',
+  saludo: en ? 'Hello C.I. Motrade, I am writing from cimotrade.com.' : 'Hola C.I. Motrade, escribo desde cimotrade.com.',
+  asunto: en ? 'Quote request' : 'Solicitud de cotización',
+};
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  {/* La web anterior enlazaba el contacto como /#Contact (con mayúscula) */}
+  <span id="Contact" class="contact__ancla" aria-hidden="true"></span>
+  <div class="wrap contact__grid">
+    <div class="contact__info">
+      <h2 id="contact-title" class="t-xl">
+        <span>{T.titulo[0]}</span>
+        <span class="t2">{T.titulo[1]}</span>
+      </h2>
+      <p class="contact__intro">{T.intro}</p>
+      <ul class="contact__list" role="list">
+        <li>
+          <Icon name="mail" size={20} />
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </li>
+        <li>
+          <Icon name="whatsapp" size={20} />
+          <a href={wa(UI.waMensaje[lang])} rel="noopener" target="_blank">{SITE.telefono}</a>
+        </li>
+      </ul>
+      {grupo && <GruppoCard lang={lang} />}
+    </div>
+
+    <div class="contact__form">
+      <form
+        class="form-grid"
+        data-contact-form
+        novalidate
+        data-wa={SITE.whatsapp}
+        data-mail={SITE.email}
+        data-saludo={T.saludo}
+        data-asunto={T.asunto}
+        data-error={T.error}
+      >
+        <label class="field">
+          <span>{T.nombre}</span>
+          <input class="input" name="nombre" data-l={T.nombre} autocomplete="name" required minlength="2" maxlength="120" />
+        </label>
+        <label class="field">
+          <span>{T.empresa} <span class="opt">{T.opc}</span></span>
+          <input class="input" name="empresa" data-l={T.empresa} autocomplete="organization" maxlength="120" />
+        </label>
+        <label class="field">
+          <span>{T.email}</span>
+          <input class="input" name="email" data-l={T.email} type="email" autocomplete="email" required maxlength="160" />
+        </label>
+        <label class="field">
+          <span>{T.tel}</span>
+          <input class="input" name="telefono" data-l={T.tel} type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 \(\)\-.]{7,24}" maxlength="24" />
+        </label>
+        <label class="field">
+          <span>{T.prod}</span>
+          <select class="input" name="producto" data-l={T.prod} data-producto>
+            <option value={T.varios}>{T.varios}</option>
+            {
+              CATEGORIAS.map((c) => (
+                <optgroup label={c.nombre[lang]}>
+                  {c.lista.map((x) => {
+                    const n = x.nombre[lang] + (x.sigla && x.sigla !== 'ISCC' ? ` (${x.sigla})` : '');
+                    return (
+                      <option value={n} data-id={x.id}>
+                        {n}
+                      </option>
+                    );
+                  })}
+                </optgroup>
+              ))
+            }
+          </select>
+        </label>
+        <label class="field">
+          <span>{T.pais} <span class="opt">{T.opc}</span></span>
+          <input class="input" name="pais" data-l={T.pais} autocomplete="country-name" maxlength="80" />
+        </label>
+        <label class="field field--full">
+          <span>{T.msg} <span class="opt">{T.opc}</span></span>
+          <textarea class="input" name="mensaje" rows="4" maxlength="1500"></textarea>
+        </label>
+        <div class="field--full form-actions">
+          <button class="btn btn--accent" type="submit" value="wa">{T.porWa} <Icon name="arrow" /></button>
+          <button class="btn btn--outline" type="submit" value="mail">{T.porMail}</button>
+          <p class="form-status" data-form-status role="status" aria-live="polite">{T.nota}</p>
+        </div>
+      </form>
+      <div class="form-done" data-form-done hidden tabindex="-1">
+        <p class="h3">{T.listo}</p>
+        <p class="muted">
+          {T.siNo} <a href={`mailto:${SITE.email}`}>{SITE.email}</a> {T.o} <a href={wa(UI.waMensaje[lang])} rel="noopener" target="_blank">{SITE.telefono}</a>.
+        </p>
+        <button class="link" type="button" data-form-again>{T.otra}</button>
+      </div>
+    </div>
+  </div>
+</section>

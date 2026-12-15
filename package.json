@@ -1,0 +1,31 @@
+{
+  "name": "ci-motrade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web de C.I. Motrade, comercializadora internacional de aceites y grasas de palma (estática, inglés y español)",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "images": "node scripts/build-images.mjs",
+    "brand": "node scripts/brand/build-logo.mjs",
+    "wp": "astro build && node scripts/wordpress/build-plugin.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.5",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "css-select": "^7.0.0"
+  }
+}

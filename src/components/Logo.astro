@@ -1,0 +1,22 @@
+---
+// Logotipo oficial de C.I. Motrade (public/brand, npm run brand).
+import brand from '../data/brand.json';
+interface Props {
+  class?: string;
+  eager?: boolean;
+  /** Letras en blanco, para fondo oscuro. */
+  claro?: boolean;
+}
+const { class: cls = '', eager = false, claro = false } = Astro.props;
+const d = brand.motrade;
+---
+
+<img
+  class:list={['logo', cls]}
+  src={claro ? '/brand/motrade-claro.png' : '/brand/motrade.png'}
+  width={d.width}
+  height={d.height}
+  alt="C.I. Motrade"
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+/>

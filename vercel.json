@@ -1,0 +1,203 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(img|fonts|brand|video|docs)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/inicio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/inicio/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contacto",
+      "destination": "/es/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contacto/",
+      "destination": "/es/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/es/contacto",
+      "destination": "/es/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/es/contacto/",
+      "destination": "/es/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/es/contact",
+      "destination": "/es/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/es/contact/",
+      "destination": "/es/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/es/acerca-de-nosotros",
+      "destination": "/es/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/es/acerca-de-nosotros/",
+      "destination": "/es/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/productos",
+      "destination": "/es/products/",
+      "permanent": true
+    },
+    {
+      "source": "/productos/",
+      "destination": "/es/products/",
+      "permanent": true
+    },
+    {
+      "source": "/es/productos",
+      "destination": "/es/products/",
+      "permanent": true
+    },
+    {
+      "source": "/es/productos/",
+      "destination": "/es/products/",
+      "permanent": true
+    },
+    {
+      "source": "/hello-world",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hello-world/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/es/hello-world",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/es/hello-world/",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/es/category/:path*",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/es/author/:path*",
+      "destination": "/es/",
+      "permanent": true
+    }
+  ]
+}

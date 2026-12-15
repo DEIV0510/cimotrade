@@ -1,0 +1,79 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { NAV, SITE, UI, otro, ruta, wa, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+  p: string;
+}
+const { lang, p } = Astro.props;
+const o = otro(lang);
+const inicio = ruta(lang);
+// La página 404 no tiene versión en otro idioma: el cambio lleva a la portada.
+const alterna = ruta(o, p === '/404/' ? '/' : p);
+// Cada página termina en la sección de contacto; la 404 no la tiene.
+const contacto = p === '/404/' ? `${inicio}#contact` : '#contact';
+const actual = (href: string) => (href === p ? 'page' : undefined);
+---
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="site-header__brand" href={inicio} aria-label={`C.I. Motrade — ${UI.inicio[lang]}`}>
+      <Logo class="site-header__logo" eager />
+    </a>
+    <nav class="site-nav" aria-label={UI.principal[lang]}>
+      <ul role="list">
+        {
+          NAV.map((l) => (
+            <li>
+              <a href={ruta(lang, l.p)} aria-current={actual(l.p)}>{l.label[lang]}</a>
+            </li>
+          ))
+        }
+        <li><a href={contacto}>{UI.contacto[lang]}</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="lang" href={alterna} hreflang={o} lang={o} data-lang-link>
+        <Icon name="globe" size={17} />
+        <span aria-hidden="true">{UI.cambiarCorto[lang]}</span>
+        <span class="visually-hidden">{UI.cambiar[lang]}</span>
+      </a>
+      <a class="btn btn--accent btn--sm site-header__cta" href={contacto}>{UI.cotizar[lang]}</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-controls="mobile-menu">
+        <Icon name="menu" />
+        <span class="visually-hidden">{UI.menu[lang]}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="mobile-menu" class="menu" aria-label={UI.menu[lang]}>
+  <div class="menu__top">
+    <a href={inicio} data-menu-close><Logo class="menu__logo" claro /></a>
+    <button class="icon-btn" type="button" data-menu-close><Icon name="close" /><span class="visually-hidden">{UI.cerrar[lang]}</span></button>
+  </div>
+  <nav class="menu__nav" aria-label={UI.principal[lang]}>
+    <ul role="list">
+      <li><a href={inicio} data-menu-close>{UI.inicio[lang]}</a></li>
+      {
+        NAV.map((l) => (
+          <li>
+            <a href={ruta(lang, l.p)} data-menu-close>{l.label[lang]}</a>
+          </li>
+        ))
+      }
+      <li><a href={contacto} data-menu-close>{UI.contacto[lang]}</a></li>
+    </ul>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--accent btn--block" href={wa(UI.waMensaje[lang])} rel="noopener" target="_blank">
+      {UI.whatsapp[lang]} <Icon name="arrow-up-right" size={16} />
+    </a>
+    <div class="menu__meta">
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={alterna} hreflang={o} lang={o}>{UI.cambiar[lang]}</a>
+    </div>
+  </div>
+</dialog>

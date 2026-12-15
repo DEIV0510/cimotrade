@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import GruppoCard from '../components/GruppoCard.astro';
+import Contacto from '../components/Contacto.astro';
+import { ABOUT } from '../data/contenido.ts';
+import { type Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+
+<Base lang={lang} p="/about-us/" title={en ? 'About us | C.I. Motrade' : 'Nosotros | C.I. Motrade'} description={ABOUT.lead[lang]}>
+  <PageHead lang={lang} miga={en ? 'About us' : 'Nosotros'} titulo={ABOUT.titulo[lang]} lead={ABOUT.lead[lang]} />
+
+  <section class="sobre" aria-label={en ? 'The company' : 'La empresa'}>
+    <div class="wrap sobre__grid">
+      <div class="sobre__photo photo">
+        <Picture
+          name="cisternas"
+          alt={en ? 'Tanker trucks entering the industrial plant' : 'Carrotanques entrando a la planta industrial'}
+          sizes="(min-width: 1000px) 56vw, 92vw"
+          priority
+        />
+      </div>
+      <div class="sobre__text">
+        {ABOUT.texto[lang].map((t, i) => <p class:list={['reveal', i === 0 ? 'statement' : 'muted']}>{t}</p>)}
+        <div class="reveal"><GruppoCard lang={lang} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section principios" aria-label={en ? 'Mission, vision and values' : 'Misión, visión y valores'}>
+    <div class="wrap">
+      <dl class="principios__grid">
+        {
+          ABOUT.principios.map((x, i) => (
+            <div class="reveal" data-delay={(i % 2) * 90}>
+              <dt>{x.titulo[lang]}</dt>
+              <dd>{x.texto[lang]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section compromiso" aria-labelledby="compromiso-title">
+    <div class="wrap compromiso__grid">
+      <div>
+        <h2 id="compromiso-title" class="t-xl reveal">
+          <span>{ABOUT.compromisoTitulo[lang][0]}</span>
+          <span class="t2">{ABOUT.compromisoTitulo[lang][1]}</span>
+        </h2>
+        <div class="compromiso__items">
+          {
+            ABOUT.compromisos[lang].map(([t, x]) => (
+              <div class="reveal">
+                <h3 class="h3">{t}</h3>
+                <p class="muted">{x}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="compromiso__photo photo reveal">
+        <Picture
+          name="extractora"
+          alt={en ? 'Inside a palm oil extraction plant' : 'Interior de una planta extractora de aceite de palma'}
+          sizes="(min-width: 1000px) 36vw, 92vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <Contacto lang={lang} grupo={false} />
+</Base>

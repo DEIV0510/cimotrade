@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
+import Icon from '../components/Icon.astro';
+import Contacto from '../components/Contacto.astro';
+import { CATEGORIAS, HOME, VALOR } from '../data/contenido.ts';
+import { UI, type Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const FOTOS = {
+  'raw-materials': { name: 'tanques', alt: en ? 'Palm oil storage tanks' : 'Tanques de almacenamiento de aceite de palma' },
+  'finished-products': { name: 'oleina', alt: en ? 'Bulk container filled with palm olein' : 'Contenedor a granel con oleína de palma' },
+} as const;
+const foto = (id: string) => FOTOS[id as keyof typeof FOTOS];
+---
+
+<Base
+  lang={lang}
+  p="/products/"
+  title={en ? 'Products: CPO, PKO, RBD, stearin, olein and POME oil | C.I. Motrade' : 'Productos: CPO, PKO, RBD, estearina, oleína y aceite POME | C.I. Motrade'}
+  description={en
+    ? 'Palm oil raw materials and finished products for the food, oleochemical, soap and biofuel industries: CPO, PKO, RBD, stearin, olein, blends, margarines and shortening.'
+    : 'Materias primas y productos terminados de palma para alimentos, oleoquímica, jabonería y biocombustibles: CPO, PKO, RBD, estearina, oleína, mezclas, margarinas y shortening.'}
+>
+  <PageHead
+    lang={lang}
+    miga={en ? 'Products' : 'Productos'}
+    titulo={HOME.productosTitulo[lang]}
+    lead={en ? 'Raw materials and finished products for food, oleochemicals, soap and biofuels.' : 'Materias primas y productos terminados para alimentos, oleoquímica, jabonería y biocombustibles.'}
+  />
+
+  {
+    CATEGORIAS.map((c) => (
+      <section class="cat" id={c.id} aria-labelledby={`${c.id}-t`}>
+        <div class="wrap cat__grid">
+          <div class="cat__side">
+            <div class="photo cat__photo">
+              <Picture name={foto(c.id).name} alt={foto(c.id).alt} sizes="(min-width: 1000px) 28vw, 92vw" loading={c.id === 'raw-materials' ? 'eager' : 'lazy'} />
+            </div>
+            <h2 id={`${c.id}-t`} class="t-lg">
+              {c.nombre[lang]}
+            </h2>
+            <ul class="cat__nav" role="list">
+              {c.lista.map((x) => (
+                <li>
+                  <a href={`#${x.id}`}>{x.nombre[lang]}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="cat__items">
+            {c.lista.map((x) => (
+              <article class="prod" id={x.id}>
+                {/* En el celular cada producto se despliega; en PC está siempre abierto */}
+                <h3 class="prod__h">
+                  <button class="prod__n" type="button" data-prod-btn aria-controls={`${x.id}-d`}>
+                    <span>
+                      {x.nombre[lang]}
+                      {x.sigla && <span class="sigla">{x.sigla}</span>}
+                    </span>
+                    <Icon name="chevron" size={22} />
+                  </button>
+                </h3>
+                <p class="prod__uso">{x.uso[lang]}</p>
+                <div class="prod__more" id={`${x.id}-d`}>
+                <div class="prod__body">
+                  <div>
+                    {x.parrafos[lang].map((t) => (
+                      <p>{t}</p>
+                    ))}
+                  </div>
+                  <div>
+                    <h4>{en ? 'Applications' : 'Aplicaciones'}</h4>
+                    <p>{x.aplicaciones[lang]}</p>
+                  </div>
+                </div>
+                {x.ficha && (
+                  <dl class="prod__ficha">
+                    {x.ficha.map((f) => (
+                      <div>
+                        <dt>{f.k[lang]}</dt>
+                        <dd>{f.v[lang]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                <a class="link" href="#contact" data-pedir={x.id}>
+                  {UI.cotizar[lang]}
+                  <span class="visually-hidden">: {x.nombre[lang]}</span>
+                  <Icon name="arrow" />
+                </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section valor" aria-label={en ? 'Value proposition' : 'Propuesta de valor'}>
+    <div class="wrap valor__grid">
+      {
+        [VALOR.logistica, VALOR.desarrollo].map((v, i) => (
+          <div class="reveal" data-delay={i * 90}>
+            <h2 class="t-lg">{v.titulo[lang]}</h2>
+            <p>{v.texto[lang]}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <Contacto lang={lang} />
+</Base>

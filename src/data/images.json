@@ -1,0 +1,94 @@
+{
+  "planta": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "v": "9935afc2"
+  },
+  "planta-aerea": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "7bfee1f8"
+  },
+  "cisternas": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "0a486708"
+  },
+  "extractora": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "d3a48f53"
+  },
+  "tanques": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "a6ff6bbd"
+  },
+  "barco": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "v": "b1872b4e"
+  },
+  "fruto-aceite": {
+    "width": 1280,
+    "height": 853,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "ba19f105"
+  },
+  "contenedor": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "v": "c6bf0ac6"
+  },
+  "oleina": {
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      480,
+      800,
+      1254
+    ],
+    "v": "6bc34071"
+  }
+}

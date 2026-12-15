@@ -1,0 +1,27 @@
+---
+// Encabezado de las páginas interiores: migas, título en dos líneas y entrada.
+import { UI, ruta, type Lang } from '../lib/site.ts';
+interface Props {
+  lang: Lang;
+  miga: string;
+  titulo: readonly string[];
+  lead: string;
+}
+const { lang, miga, titulo, lead } = Astro.props;
+---
+
+<header class="page-head">
+  <div class="wrap page-head__grid">
+    <div>
+      <ol class="crumbs" role="list">
+        <li><a href={ruta(lang)}>{UI.inicio[lang]}</a></li>
+        <li aria-current="page">{miga}</li>
+      </ol>
+      <h1 class="t-xxl">
+        <span>{titulo[0]}</span>
+        <span class="t2">{titulo[1]}</span>
+      </h1>
+    </div>
+    <p class="lead page-head__lead">{lead}</p>
+  </div>
+</header>

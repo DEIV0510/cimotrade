@@ -1,0 +1,76 @@
+---
+import '../styles/base.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import { LANGS, SITE, UI, ruta, type Lang } from '../lib/site.ts';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Ruta sin idioma, p. ej. "/products/". */
+  p: string;
+  noindex?: boolean;
+}
+const { lang, title, description, p, noindex = false } = Astro.props;
+
+const canonical = SITE.url + ruta(lang, p);
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.nombre,
+  url: `${SITE.url}/`,
+  logo: `${SITE.url}/icon-512.png`,
+  image: `${SITE.url}/img/og-motrade.jpg`,
+  description: SITE.descripcion[lang],
+  email: SITE.email,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.telefono, availableLanguage: ['English', 'Spanish'] },
+  parentOrganization: { '@type': 'Organization', name: 'Morano Gruppo', url: SITE.gruppoUrl },
+};
+const ldJson = JSON.stringify(organization).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang={lang === 'en' ? 'en' : 'es-CO'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && LANGS.map((l) => <link rel="alternate" hreflang={l} href={SITE.url + ruta(l, p)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={SITE.url + p} />}
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE.url}/img/og-motrade.jpg`} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_CO'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-300.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={ldJson} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{UI.saltar[lang]}</a>
+    <Header lang={lang} p={p} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <WhatsApp lang={lang} />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>
