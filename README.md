@@ -42,7 +42,13 @@ El dominio está en WordPress. `npm run wp` genera en `dist-wp/`:
 2. `ci-motrade-imagenes-N.zip` — fotos (Ajustes → Web C.I. Motrade → Subir imágenes).
 
 Al activarlo solo lo ven los administradores conectados. Se publica con la casilla «Publicar la web nueva» de
-Ajustes → Web C.I. Motrade. Al desactivar el plugin vuelve la web anterior. Un push a este repositorio no cambia el dominio.
+Ajustes → Web C.I. Motrade. Al desactivar el plugin vuelve la web anterior. Un push a `main` sí actualiza cimotrade.vercel.app
+(enlace de revisión), pero no el dominio.
+
+## Fotos
+
+Las dos de ISO tanques son de Pexels (8724849 y 906484, uso comercial libre) y conviene cambiarlas por propias. El mapa de
+puntos se genera con `scripts/brand/build-map.mjs`.
 
 ## Textos
 

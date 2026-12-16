@@ -42,8 +42,8 @@ const productos = ruta(lang, '/products/');
     </div>
     <div class="hero__media photo">
       <Picture
-        name="planta"
-        alt={en ? 'Palm oil processing plant in Colombia' : 'Planta de procesamiento de aceite de palma en Colombia'}
+        name="iso-tanques"
+        alt={en ? 'ISO tanks stacked on a commercial dock' : 'ISO tanques apilados en un muelle comercial'}
         sizes="(min-width: 1000px) 52vw, 100vw"
         priority
       />
@@ -169,6 +169,29 @@ const productos = ruta(lang, '/products/');
         <h3 class="h3">{VALOR.logistica.titulo[lang]}</h3>
         <p>{VALOR.logistica.texto[lang]}</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Proceso de exportación -->
+  <section class="proceso" aria-labelledby="proceso-title">
+    <div class="wrap">
+      <h2 id="proceso-title" class="t-xl reveal">
+        <span>{HOME.procesoTitulo[lang][0]}</span>
+        <span class="t2">{HOME.procesoTitulo[lang][1]}</span>
+      </h2>
+      <ol class="proceso__list" role="list">
+        {
+          HOME.proceso.map((c, i) => (
+            <li class="reveal" data-delay={i * 80}>
+              <div class="photo proceso__photo">
+                <Picture name={c.foto} alt={c.alt[lang]} sizes="(min-width: 1000px) 19vw, (min-width: 640px) 46vw, 92vw" />
+              </div>
+              <h3>{c.titulo[lang]}</h3>
+              <p>{c.texto[lang]}</p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 

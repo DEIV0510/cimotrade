@@ -15,8 +15,8 @@ export const HOME = {
 
   rutaTitulo: { en: ['From Colombia', 'to the most demanding markets.'], es: ['De Colombia', 'a los mercados más exigentes.'] },
   rutaTexto: {
-    en: 'We connect finished products and raw materials from the palm oil sector with the Americas, the Caribbean, the United States and Europe.',
-    es: 'Conectamos productos terminados y materias primas del sector palmero con América, el Caribe, Estados Unidos y Europa.',
+    en: 'We connect finished products and raw materials from the palm oil sector with the Americas, the Caribbean, the United States, Europe, Africa and India.',
+    es: 'Conectamos productos terminados y materias primas del sector palmero con América, el Caribe, Estados Unidos, Europa, África e India.',
   },
 
   quienesTitulo: {
@@ -57,8 +57,8 @@ export const HOME = {
         en: 'Our methods and outcomes remain consistent, reliable, and of the highest quality.',
         es: 'Nuestros métodos y resultados son consistentes, confiables y de la más alta calidad.',
       },
-      foto: 'tanques',
-      alt: { en: 'Palm oil storage tanks', es: 'Tanques de almacenamiento de aceite de palma' },
+      foto: 'planta',
+      alt: { en: 'Palm oil processing plant in Colombia', es: 'Planta de procesamiento de aceite de palma en Colombia' },
     },
     {
       titulo: { en: 'Global reach', es: 'Alcance global' },
@@ -72,14 +72,50 @@ export const HOME = {
   ],
 
   distancia: { en: ['Bridging distances is part', 'of our daily work.'], es: ['Acortar distancias es parte', 'de nuestro trabajo diario.'] },
+
+  procesoTitulo: { en: ['The export process,', 'from tank to ship.'], es: ['El proceso de exportación,', 'del tanque al buque.'] },
+  proceso: [
+    {
+      titulo: { en: 'Storage', es: 'Almacenamiento' },
+      texto: { en: 'Product in tanks, ready for dispatch.', es: 'Producto en tanques, listo para despacho.' },
+      foto: 'tanques-planta',
+      alt: { en: 'Palm oil storage tanks at the plant', es: 'Tanques de almacenamiento de aceite de palma en la planta' },
+    },
+    {
+      titulo: { en: 'Transport', es: 'Transporte' },
+      texto: { en: 'Our own transport fleet.', es: 'Flota de transporte propia.' },
+      foto: 'cisternas',
+      alt: { en: 'Tank trucks at the plant entrance', es: 'Carrotanques en la entrada de la planta' },
+    },
+    {
+      titulo: { en: 'ISO tanks', es: 'ISO tanques' },
+      texto: { en: 'Bulk liquids for export.', es: 'Líquidos a granel para exportación.' },
+      foto: 'iso-tanque-patio',
+      alt: { en: 'Reach stacker moving an ISO tank in a container yard', es: 'Grúa de patio moviendo un ISO tanque entre contenedores' },
+    },
+    {
+      titulo: { en: 'Containers', es: 'Contenedores' },
+      texto: { en: 'Handling and filling of containers.', es: 'Manejo y llenado de contenedores.' },
+      foto: 'contenedor-cajas',
+      alt: { en: 'Container loaded with boxes of finished product', es: 'Contenedor cargado con cajas de producto terminado' },
+    },
+    {
+      titulo: { en: 'Port', es: 'Puerto' },
+      texto: { en: 'We operate as port operators.', es: 'Actuamos como operadores portuarios.' },
+      foto: 'puerto',
+      alt: { en: 'Container ship leaving port, escorted by tugboats', es: 'Buque portacontenedores saliendo de puerto con remolcadores' },
+    },
+  ],
 } as const;
 
-/** Mercados del mapa de rutas (los cuatro que nombra la web). */
+/** Mercados del mapa de rutas (África e India los pidió el cliente el 2026-12-16). */
 export const MERCADOS: { id: string; nombre: Txt }[] = [
   { id: 'usa', nombre: { en: 'United States', es: 'Estados Unidos' } },
   { id: 'caribe', nombre: { en: 'The Caribbean', es: 'El Caribe' } },
   { id: 'america', nombre: { en: 'The Americas', es: 'América' } },
   { id: 'europa', nombre: { en: 'Europe', es: 'Europa' } },
+  { id: 'africa', nombre: { en: 'Africa', es: 'África' } },
+  { id: 'india', nombre: { en: 'India', es: 'India' } },
 ];
 
 export const VALOR = {

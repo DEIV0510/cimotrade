@@ -3,10 +3,9 @@
     "width": 1600,
     "height": 1200,
     "widths": [
-      640,
-      960,
-      1280,
-      1600
+      480,
+      800,
+      1280
     ],
     "v": "9935afc2"
   },
@@ -70,6 +69,57 @@
       1280
     ],
     "v": "ba19f105"
+  },
+  "iso-tanques": {
+    "width": 3173,
+    "height": 3392,
+    "widths": [
+      640,
+      960,
+      1280,
+      1600
+    ],
+    "v": "3de5ef50"
+  },
+  "iso-tanque-patio": {
+    "width": 1797,
+    "height": 2193,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "19cf6c02"
+  },
+  "tanques-planta": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "45a0fcb8"
+  },
+  "contenedor-cajas": {
+    "width": 3120,
+    "height": 4160,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "e482ac7f"
+  },
+  "puerto": {
+    "width": 1600,
+    "height": 1068,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "v": "03d0db7f"
   },
   "contenedor": {
     "width": 1086,

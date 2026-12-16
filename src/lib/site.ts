@@ -1,5 +1,5 @@
-// Datos generales de cimotrade.com. Todo sale de la web actual del cliente:
-// correo, WhatsApp (chat de la web) y textos. No se inventan teléfonos, dirección ni cifras.
+// Datos generales de cimotrade.com. Correo y textos salen de la web anterior;
+// el WhatsApp es el que dio el cliente el 2026-12-16. No se inventan teléfonos, dirección ni cifras.
 export type Lang = 'en' | 'es';
 export type Txt = Record<Lang, string>;
 export const LANGS: Lang[] = ['en', 'es'];
@@ -8,12 +8,12 @@ export const SITE = {
   url: 'https://cimotrade.com',
   nombre: 'C.I. Motrade',
   email: 'sales@cimotrade.com',
-  telefono: '+57 318 516 2999',
-  whatsapp: '573185162999',
+  telefono: '+57 350 705 7680',
+  whatsapp: '573507057680',
   gruppoUrl: 'https://moranogruppo.com/',
   descripcion: {
-    en: 'International trading company connecting raw materials and finished products of the Colombian palm oil sector with the Americas, the Caribbean, the United States and Europe.',
-    es: 'Comercializadora internacional que conecta materias primas y productos terminados del sector palmero colombiano con América, el Caribe, Estados Unidos y Europa.',
+    en: 'International trading company connecting raw materials and finished products of the Colombian palm oil sector with the Americas, the Caribbean, the United States, Europe, Africa and India.',
+    es: 'Comercializadora internacional que conecta materias primas y productos terminados del sector palmero colombiano con América, el Caribe, Estados Unidos, Europa, África e India.',
   },
 };
 
