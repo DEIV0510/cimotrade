@@ -3,6 +3,7 @@
 // (scripts/brand/build-map.mjs) en proyección equirectangular: longitud −125…101,
 // latitud 70…−43, seis unidades por grado.
 import { MERCADOS } from '../data/contenido.ts';
+import puntos from '../data/mapa.json';
 import type { Lang } from '../lib/site.ts';
 interface Props {
   lang: Lang;
@@ -37,7 +38,7 @@ const rutas = MERCADOS.map((m) => {
 <figure class="map" data-map>
   {/* Los puntos van en su propia capa: si estuvieran dentro del SVG de las rutas, el
       navegador los volvería a dibujar en cada cuadro de la animación */}
-  <img class="map__dots" src="/brand/mapa-puntos.svg" width="1356" height="678" alt="" loading="lazy" decoding="async" />
+  <img class="map__dots" src={puntos.src} width={puntos.width} height={puntos.height} alt="" loading="lazy" decoding="async" />
   <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} aria-hidden="true" focusable="false">
     {rutas.map((r) => <path class="map__base" d={r.d} />)}
     {rutas.map((r) => <path class={`map__arc map__arc--${r.id}`} d={r.d} pathLength="100" />)}
