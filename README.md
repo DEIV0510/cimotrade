@@ -41,7 +41,10 @@ El dominio está en WordPress. `npm run wp` genera en `dist-wp/`:
 1. `ci-motrade-web.zip` — plugin (Plugins → Añadir nuevo → Subir plugin).
 2. `ci-motrade-imagenes-N.zip` — fotos (Ajustes → Web C.I. Motrade → Subir imágenes).
 
-Al activarlo solo lo ven los administradores conectados. Se publica con la casilla «Publicar la web nueva» de
+En vivo desde el 19 de diciembre de 2026 (versión 1.0.3). Para actualizar: subir el ZIP nuevo y elegir «Reemplazar el actual
+con el subido»; después, en hPanel → cimotrade.com → Tablero, «Limpiar caché» (el CDN de Hostinger guarda las páginas).
+
+Al activarlo por primera vez solo lo ven los administradores conectados. Se publica con la casilla «Publicar la web nueva» de
 Ajustes → Web C.I. Motrade. Al desactivar el plugin vuelve la web anterior. Un push a `main` sí actualiza cimotrade.vercel.app
 (enlace de revisión), pero no el dominio.
 
