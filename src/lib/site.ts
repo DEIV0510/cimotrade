@@ -12,8 +12,8 @@ export const SITE = {
   whatsapp: '573507057680',
   gruppoUrl: 'https://moranogruppo.com/',
   descripcion: {
-    en: 'International trading company connecting raw materials and finished products of the Colombian palm oil sector with the Americas, the Caribbean, the United States, Europe, Africa and India.',
-    es: 'Comercializadora internacional que conecta materias primas y productos terminados del sector palmero colombiano con América, el Caribe, Estados Unidos, Europa, África e India.',
+    en: 'International trading company connecting raw materials and finished products of the Colombian palm oil sector with the United States, Central America, the Caribbean, South America, Europe, Africa and India.',
+    es: 'Comercializadora internacional que conecta materias primas y productos terminados del sector palmero colombiano con Estados Unidos, Centroamérica, el Caribe, Sudamérica, Europa, África e India.',
   },
 };
 

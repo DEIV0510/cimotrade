@@ -394,24 +394,30 @@
 }
 
 /* Mapa */
+/* Recuadro visible 1410×594 (longitud −135…100, latitud 62…−37). Nada dentro del mapa
+   ocupa espacio: su tamaño sale solo del ancho y de aspect-ratio. Si el SVG de las rutas
+   quedara en el flujo, Safari ensancha el mapa ~60 px y en el celular se sale por la
+   derecha (India cortada, 2026-12-18). */
 .map {
   position: relative;
-  aspect-ratio: 1260 / 594;
+  min-width: 0;
+  aspect-ratio: 1410 / 594;
 }
-/* 1356×678 visto por el recuadro 1260×594 que empieza en (42, 48) */
+/* Los puntos (1512×678, desde la longitud −140 y la latitud 70) desbordan el recuadro
+   para que el borde se desvanezca en vez de cortarse. */
 .map__dots {
   position: absolute;
-  left: -3.3333%;
+  left: -2.1277%;
   top: -8.0808%;
-  width: 107.619%;
+  width: 107.234%;
+  height: 114.1414%;
   max-width: none;
-  height: auto;
-  /* El continente se desvanece en los bordes en vez de cortarse */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 91%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 91%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 94.4%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 94.4%, transparent 100%);
 }
 .map svg {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -441,8 +447,9 @@
 .map__halo--co {
   fill: rgba(240, 106, 112, 0.28);
 }
-/* Posición = la del punto en el SVG (porcentaje del recuadro 1260×594). El fondo
-   tapa los puntos del mapa que quedan debajo del nombre. */
+/* Posición = la del punto (porcentaje del recuadro). El fondo tapa los puntos del mapa
+   que quedan debajo del nombre: Colombia va sobre el Pacífico y Centroamérica encima de
+   su punto (sobre México), para que el istmo se vea entero. */
 .map__label {
   position: absolute;
   padding: 1px 5px;
@@ -452,38 +459,43 @@
   white-space: nowrap;
 }
 .map__label--co {
-  left: 20.86%;
+  left: 25.87%;
   top: 51.27%;
   font-weight: 500;
-  transform: translate(calc(-100% - 15px), -50%);
+  transform: translate(calc(-100% - 16px), 14px);
 }
 .map__label--usa {
-  left: 12.86%;
+  left: 18.72%;
   top: 24.24%;
   transform: translate(-50%, calc(-100% - 13px));
 }
+.map__label--centro {
+  left: 20.85%;
+  top: 49.49%;
+  transform: translate(-80%, calc(-100% - 13px));
+}
 .map__label--caribe {
-  left: 23.10%;
+  left: 27.87%;
   top: 43.64%;
   transform: translate(13px, -70%);
 }
 .map__label--america {
-  left: 28.57%;
+  left: 32.77%;
   top: 76.77%;
   transform: translate(14px, -50%);
 }
 .map__label--europa {
-  left: 59.05%;
+  left: 60%;
   top: 14.14%;
   transform: translate(-50%, calc(-100% - 13px));
 }
 .map__label--africa {
-  left: 65.71%;
+  left: 65.96%;
   top: 58.59%;
   transform: translate(13px, -50%);
 }
 .map__label--india {
-  left: 93.33%;
+  left: 90.64%;
   top: 41.41%;
   transform: translate(-50%, calc(-100% - 13px));
 }
@@ -496,7 +508,7 @@
     stroke-dashoffset: 0;
     transition: stroke-dashoffset 1.8s var(--ease-io) 0.2s;
   }
-  .map.is-in .map__arc--caribe {
+  .map.is-in :is(.map__arc--caribe, .map__arc--centro) {
     transition-duration: 0.9s;
   }
   .map.is-in :is(.map__arc--europa, .map__arc--africa) {
@@ -526,10 +538,13 @@
     font-size: 0.75rem;
   }
   .map__label--co {
-    transform: translate(calc(-100% - 7px), -50%);
+    transform: translate(calc(-100% - 7px), 6px);
   }
   .map__label--usa {
     transform: translate(-40%, calc(-100% - 7px));
+  }
+  .map__label--centro {
+    transform: translate(-80%, calc(-100% - 7px));
   }
   .map__label--caribe {
     transform: translate(7px, -80%);
@@ -543,6 +558,13 @@
   }
   .map__label--africa {
     transform: translate(7px, -50%);
+  }
+}
+/* Celulares de 320–374 px: Centroamérica no cabe entre el borde y El Caribe a 12 px */
+@media (max-width: 374px) {
+  .map__label--centro {
+    font-size: 0.65rem;
+    transform: translate(-78%, calc(-100% - 7px));
   }
 }
 

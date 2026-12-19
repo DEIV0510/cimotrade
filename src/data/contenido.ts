@@ -15,8 +15,8 @@ export const HOME = {
 
   rutaTitulo: { en: ['From Colombia', 'to the most demanding markets.'], es: ['De Colombia', 'a los mercados más exigentes.'] },
   rutaTexto: {
-    en: 'We connect finished products and raw materials from the palm oil sector with the Americas, the Caribbean, the United States, Europe, Africa and India.',
-    es: 'Conectamos productos terminados y materias primas del sector palmero con América, el Caribe, Estados Unidos, Europa, África e India.',
+    en: 'We connect finished products and raw materials from the palm oil sector with the United States, Central America, the Caribbean, South America, Europe, Africa and India.',
+    es: 'Conectamos productos terminados y materias primas del sector palmero con Estados Unidos, Centroamérica, el Caribe, Sudamérica, Europa, África e India.',
   },
 
   quienesTitulo: {
@@ -111,8 +111,9 @@ export const HOME = {
 /** Mercados del mapa de rutas (África e India los pidió el cliente el 2026-12-16). */
 export const MERCADOS: { id: string; nombre: Txt }[] = [
   { id: 'usa', nombre: { en: 'United States', es: 'Estados Unidos' } },
+  { id: 'centro', nombre: { en: 'Central America', es: 'Centroamérica' } },
   { id: 'caribe', nombre: { en: 'The Caribbean', es: 'El Caribe' } },
-  { id: 'america', nombre: { en: 'The Americas', es: 'América' } },
+  { id: 'america', nombre: { en: 'South America', es: 'Sudamérica' } },
   { id: 'europa', nombre: { en: 'Europe', es: 'Europa' } },
   { id: 'africa', nombre: { en: 'Africa', es: 'África' } },
   { id: 'india', nombre: { en: 'India', es: 'India' } },

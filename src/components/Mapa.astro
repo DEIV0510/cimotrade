@@ -1,7 +1,7 @@
 ---
 // Mapa de rutas: Colombia → los mercados de la web. Los puntos son un SVG propio
-// (scripts/brand/build-map.mjs) en proyección equirectangular: longitud −125…101,
-// latitud 70…−43, seis unidades por grado.
+// (scripts/brand/build-map.mjs) en proyección equirectangular, seis unidades por grado;
+// su origen (longitud y latitud de la esquina) viene en mapa.json.
 import { MERCADOS } from '../data/contenido.ts';
 import puntos from '../data/mapa.json';
 import type { Lang } from '../lib/site.ts';
@@ -10,17 +10,21 @@ interface Props {
 }
 const { lang } = Astro.props;
 
-// Recuadro visible: longitud −118…92 y latitud 62…−37.
-const VB = { x: 42, y: 48, w: 1260, h: 594 };
+// Recuadro visible: longitud −135…100 y latitud 62…−37. El Pacífico de la izquierda deja
+// sitio a los nombres de Centroamérica y Colombia en el celular.
 type Punto = [lon: number, lat: number];
-const xy = ([lon, lat]: Punto) => ({ x: (lon + 125) * 6, y: (70 - lat) * 6 });
+const xy = ([lon, lat]: Punto) => ({ x: (lon - puntos.lon0) * puntos.k, y: (puntos.lat1 - lat) * puntos.k });
+const esquina = xy([-135, 62]);
+const VB = { x: esquina.x, y: esquina.y, w: 235 * puntos.k, h: 99 * puntos.k };
 const f = (p: Punto) => `${xy(p).x.toFixed(1)} ${xy(p).y.toFixed(1)}`;
 const COLOMBIA: Punto = [-74.2, 11.24];
 const CO = xy(COLOMBIA);
 // Punto de cada mercado y los dos puntos que curvan su ruta (longitud, latitud).
-// La de India va por mar: baja por el Atlántico y rodea el cabo de Buena Esperanza.
+// La de India va por mar: baja por el Atlántico y rodea el cabo de Buena Esperanza. La de
+// Estados Unidos sube por las Antillas para no pasar bajo el nombre de Centroamérica.
 const DESTINOS: Record<string, { fin: Punto; c1: Punto; c2: Punto }> = {
-  usa: { fin: [-91, 38], c1: [-85, 20.5], c2: [-96, 28.5] },
+  usa: { fin: [-91, 38], c1: [-72, 24], c2: [-78, 34] },
+  centro: { fin: [-86, 13], c1: [-77.5, 15.5], c2: [-82.5, 16] },
   caribe: { fin: [-69.5, 18.8], c1: [-69.5, 11.2], c2: [-66, 16.6] },
   america: { fin: [-58, -14], c1: [-63, 6.5], c2: [-48.5, -3] },
   europa: { fin: [6, 48], c1: [-38, 11.2], c2: [-6.5, 27.8] },
@@ -58,8 +62,8 @@ const rutas = MERCADOS.map((m) => {
   <figcaption class="visually-hidden">
     {
       lang === 'en'
-        ? 'Map of trade routes from Colombia to the United States, the Caribbean, the Americas, Europe, Africa and India.'
-        : 'Mapa de rutas comerciales desde Colombia hacia Estados Unidos, el Caribe, América, Europa, África e India.'
+        ? 'Map of trade routes from Colombia to the United States, Central America, the Caribbean, South America, Europe, Africa and India.'
+        : 'Mapa de rutas comerciales desde Colombia hacia Estados Unidos, Centroamérica, el Caribe, Sudamérica, Europa, África e India.'
     }
   </figcaption>
 </figure>
